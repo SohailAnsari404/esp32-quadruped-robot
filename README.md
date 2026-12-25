@@ -1,46 +1,55 @@
-# 🐕 Custom 12-DOF ESP32 Quadruped Robot
+# 12-DOF ESP32 Quadruped Robot
 
-A 12-degree-of-freedom quadruped robot controlled via a local web interface. This project is a modernized and mechanically optimized adaptation of an open-source design, featuring custom power management and AI-assisted code refactoring.
+A four-legged robot with 12 servos, controlled from a web page over the ESP32's own Wi-Fi. Built on existing open-source designs, with my own chassis changes and power circuit.
 
-## 📸 Project Showcase
-*(Note: Drag and drop photos of your quadruped, the custom chassis, or the perfboard power circuit here!)*
-![Quadruped Robot](media/photo.jpg)
+![12-DOF quadruped robot](media/photo.jpg)
 
-## 🛠️ Components Used
+**[▶ Watch it walk](media/video.mp4)**
 
-### Main Control & Actuation
-- **Microcontroller:** ESP32 WROOM-32 DevKit V1
-- **Servos:** 12x MG90S Micro Servos
-- **Mechanical Hardware:** 8x (8×12×2.5mm) ball bearings for smooth hip joint movement
+## What I did
+- Printed the open-source leg and body design in PETG on a Bambu Lab A1 Mini
+- Redesigned the main chassis that holds the electronics, using Onshape
+- Built the power and wiring circuit on perfboard
+- Set up the firmware for my robot and added serial commands to switch between Wi-Fi AP and client mode
 
-### Power Management (Custom Perfboard Circuit)
-- **Main Battery:** 2S 1000mAh LiPo Battery (~7.4V - 8.4V)
-- **Servo Power Rail:** 10A Buck Converter (steps down 2S LiPo to a safe, stable 6V, protecting the MG90S servos from overvoltage)
-- **Logic Power Rail:** Mini360 Buck Converter (provides a clean, isolated 5V supply to the ESP32 and control circuitry)
-- **Prototyping:** Custom perfboard layout, hand-soldered for compact integration inside the main chassis
+## How it works
+```
+Phone or laptop browser
+        ↓  Wi-Fi (AP mode), WebSocket
+ESP32: gait planning and inverse kinematics
+        ↓  I2C
+PCA9685 servo driver
+        ↓  PWM
+12 × MG90S servos (3 per leg)
+```
 
-### Mechanical & Manufacturing
-- **CAD Software:** Onshape (Used to redesign and optimize the main electronics chassis)
-- **Manufacturing:** 3D printed structural parts in PETG using Bambu Lab A1 Mini
-## 🔌 Custom Power Management Circuit
-A critical modification from the original design to ensure component safety and reliability:
-- **Servo Power:** Dedicated 10A Buck Converter stepping down the 2S LiPo voltage to a safe, stable 6V (MG90S maximum rating).
-- **Logic Power:** Separate Mini360 Buck Converter providing a clean 5V supply to the ESP32 and control circuitry.
-- **Assembly:** Custom-designed and hand-soldered on perfboard for compact integration within the main chassis.
+## Power
+| Rail | Converter | Supplies |
+|---|---|---|
+| Servos, 6 V | 10 A buck converter | 12 × MG90S |
+| Logic, 5 V | Mini360 buck converter | ESP32 |
 
-## 🛠️ Mechanical & Software Modifications
-- **CAD Redesign:** Recreated the main electronics chassis in **Onshape CAD** to improve component placement, wire management, and structural integrity before 3D printing on a Bambu Lab A1 Mini.
-- **Code Modernization:** The original open-source firmware relied on deprecated libraries. I successfully refactored the legacy C++ code and updated dependencies using AI-assisted debugging to ensure compatibility with current ESP32 core versions.
-- **Control Interface:** The robot creates its own Wi-Fi Access Point (AP Mode), allowing control via a responsive web interface from any smartphone or laptop.
+Both are fed from a 2S 1000 mAh LiPo. The servos get their own converter because a 2S pack (up to 8.4 V) is too high for them and they draw far more current than the logic.
 
-## 📚 Credits & Original Sources
-This project is heavily inspired by and adapted from the excellent open-source work by SovGVD:
-- **Original Hardware & Code Base:** [SovGVD/esp32-small-robot-dog-hardware](https://github.com/SovGVD/esp32-small-robot-dog-hardware)
+## Components
+- ESP32 WROOM-32 DevKit V1
+- PCA9685 16-channel servo driver
+- 12 × MG90S servos
+- 8 × bearings (8 × 12 × 2.5 mm) for the hip joints
+- 2S 1000 mAh LiPo
+- 10 A buck converter and Mini360 buck converter
+- Perfboard and 3D-printed PETG parts
 
-## 📚 Lessons Learned
-- Learned the critical importance of isolated power rails in robotics (separating high-current servo power from sensitive microcontroller logic).
-- Gained practical experience in reverse-engineering and modernizing legacy open-source firmware.
-- Improved my CAD skills by adapting existing designs for better manufacturability and assembly.
+## Repository layout
+- [`code`](code) – firmware and web interface (PlatformIO)
+- [`CAD`](CAD) – printable parts and calibration tools
+- [`media`](media) – photo and video
+
+## Credits
+This project builds on the work of others:
+- Mechanical design: [SovGVD/esp32-small-robot-dog-hardware](https://github.com/SovGVD/esp32-small-robot-dog-hardware) (MIT licence)
+- Original firmware: [SovGVD/esp32-robot-dog-code](https://github.com/SovGVD/esp32-robot-dog-code)
+- Updated firmware used here: [jaysonragasa/esp32_robot_dog_new](https://github.com/jaysonragasa/esp32_robot_dog_new) by Jayson Ragasa (MIT licence). It provides the inverse kinematics, gaits, web interface and build fixes.
 
 ---
-*Built by Sohail | [Link to your LinkedIn]*
+Built by **Sohail**
