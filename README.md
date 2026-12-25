@@ -4,7 +4,7 @@ A 12-degree-of-freedom quadruped robot controlled via a local web interface. Thi
 
 ## 📸 Project Showcase
 *(Note: Drag and drop photos of your quadruped, the custom chassis, or the perfboard power circuit here!)*
-![Quadruped Robot](media/quadruped-photo.jpg)
+![Quadruped Robot](media/photo.jpg)
 
 ## ⚙️ Hardware Specifications
 - **Main Controller:** ESP32 WROOM-32 DevKit V1
