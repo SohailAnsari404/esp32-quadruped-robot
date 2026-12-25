@@ -6,12 +6,22 @@ A 12-degree-of-freedom quadruped robot controlled via a local web interface. Thi
 *(Note: Drag and drop photos of your quadruped, the custom chassis, or the perfboard power circuit here!)*
 ![Quadruped Robot](media/photo.jpg)
 
-## ⚙️ Hardware Specifications
-- **Main Controller:** ESP32 WROOM-32 DevKit V1
-- **Actuators:** 12x MG90S Micro Servos
-- **Power Source:** 2S 1000mAh LiPo Battery (~7.4V - 8.4V)
-- **Mechanical Components:** 8x (8x12x2.5mm) ball bearings for smooth hip joint movement, custom 3D-printed PETG parts.
+## 🛠️ Components Used
 
+### Main Control & Actuation
+- **Microcontroller:** ESP32 WROOM-32 DevKit V1
+- **Servos:** 12x MG90S Micro Servos
+- **Mechanical Hardware:** 8x (8×12×2.5mm) ball bearings for smooth hip joint movement
+
+### Power Management (Custom Perfboard Circuit)
+- **Main Battery:** 2S 1000mAh LiPo Battery (~7.4V - 8.4V)
+- **Servo Power Rail:** 10A Buck Converter (steps down 2S LiPo to a safe, stable 6V, protecting the MG90S servos from overvoltage)
+- **Logic Power Rail:** Mini360 Buck Converter (provides a clean, isolated 5V supply to the ESP32 and control circuitry)
+- **Prototyping:** Custom perfboard layout, hand-soldered for compact integration inside the main chassis
+
+### Mechanical & Manufacturing
+- **CAD Software:** Onshape (Used to redesign and optimize the main electronics chassis)
+- **Manufacturing:** 3D printed structural parts in PETG using Bambu Lab A1 Mini
 ## 🔌 Custom Power Management Circuit
 A critical modification from the original design to ensure component safety and reliability:
 - **Servo Power:** Dedicated 10A Buck Converter stepping down the 2S LiPo voltage to a safe, stable 6V (MG90S maximum rating).
